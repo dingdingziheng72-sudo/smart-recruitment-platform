@@ -1,0 +1,31 @@
+### Example user template template
+### Example user template
+# 依赖
+# ===== 依赖 =====
+node_modules/
+
+# ===== 构建产物 =====
+dist/
+build/
+
+# ===== 环境变量 =====
+.env*
+!.env.example
+
+# ===== Python =====
+__pycache__/
+*.pyc
+.venv/
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.iml
+
+# ===== 系统文件 =====
+.DS_Store
+
+# ===== 日志 =====
+logs/
+*.log
+

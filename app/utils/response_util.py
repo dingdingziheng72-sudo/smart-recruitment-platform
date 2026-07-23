@@ -19,7 +19,8 @@ class ResponseCode:
     """响应状态码常量"""
     SUCCESS = 200  # 成功
     CREATED = 201  # 创建成功
-    ERROR = 400  # 失败
+    ERROR = 400  # 业务错误（与 HTTP 400 无必然对应，见各接口约定）
+    UNAUTHORIZED = 401  # 未授权/登录过期
 
 
 # 定义响应消息常量
@@ -27,7 +28,8 @@ class ResponseMessage:
     """响应消息常量"""
     SUCCESS = "成功"
     CREATED = "创建成功"
-    ERROR = "失败"
+    # 勿用「失败」二字：与历史裸 error_response 默认值混淆，且不利于前端区分
+    ERROR = "业务未通过"
 
 
 # 定义泛型类型变量，用于响应数据的类型
@@ -108,4 +110,7 @@ def error_response(
         >>> error_response("用户不存在", ResponseCode.NOT_FOUND)
         ApiResponse(code=404, message="用户不存在", data=None)
     """
+    # 兼容历史/其它进程仍写入字面「失败」；统一替换，避免前端无从区分是否加载了新代码
+    if isinstance(message, str) and message.strip() == "失败":
+        message = "业务未通过（请确认仅启动本仓库 uvicorn，并删除 app 下 __pycache__ 后重启）"
     return ApiResponse(code=code, message=message, data=data)

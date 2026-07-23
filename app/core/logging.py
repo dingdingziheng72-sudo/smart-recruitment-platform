@@ -30,7 +30,8 @@ logger.add(
     level="INFO",
     format="{time:YYYY-MM-DD HH:mm:ss} | {level: <8} | {name}:{function}:{line} - {message}",
     encoding="utf-8",
-    filter=lambda record: record["level"].name == "INFO"
+    filter=lambda record: record["level"].name == "INFO",
+    enqueue=True,
 )
 
 # WARNING 级别日志文件
@@ -42,7 +43,8 @@ logger.add(
     level="WARNING",
     format="{time:YYYY-MM-DD HH:mm:ss} | {level: <8} | {name}:{function}:{line} - {message}",
     encoding="utf-8",
-    filter=lambda record: record["level"].name == "WARNING"
+    filter=lambda record: record["level"].name == "WARNING",
+    enqueue=True,
 )
 
 # ERROR 级别及以上日志文件
@@ -54,7 +56,8 @@ logger.add(
     level="ERROR",
     format="{time:YYYY-MM-DD HH:mm:ss} | {level: <8} | {name}:{function}:{line} - {message}",
     encoding="utf-8",
-    filter=lambda record: record["level"].name in ["ERROR", "CRITICAL"]
+    filter=lambda record: record["level"].name in ["ERROR", "CRITICAL"],
+    enqueue=True,
 )
 
 # 全量日志文件（包含所有级别）
@@ -65,7 +68,8 @@ logger.add(
     compression="zip",  # 压缩旧日志
     level="DEBUG",
     format="{time:YYYY-MM-DD HH:mm:ss} | {level: <8} | {name}:{function}:{line} - {message}",
-    encoding="utf-8"
+    encoding="utf-8",
+    enqueue=True,
 )
 
 
@@ -95,7 +99,8 @@ logger.add(
     level="DEBUG",
     format="{time:YYYY-MM-DD HH:mm:ss} | {level: <8} | {name} - {message}",
     encoding="utf-8",
-    filter=sql_filter
+    filter=sql_filter,
+    enqueue=True,
 )
 
 

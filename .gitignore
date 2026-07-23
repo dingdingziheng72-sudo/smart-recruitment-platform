@@ -25,7 +25,15 @@ __pycache__/
 # ===== 系统文件 =====
 .DS_Store
 
-# ===== 日志 =====
+# ===== 敏感文件 =====
+*.pem
+*.key
+
+# ===== 日志/调试输出 =====
 logs/
 *.log
+_trace*.txt
+_diag*.log
+boot_trace.log
+diag_startup.log
 

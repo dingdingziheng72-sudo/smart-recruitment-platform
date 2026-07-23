@@ -6,6 +6,11 @@
 
 from app.config.setting import settings
 
+# 业务模型；aerich 内置模型仅在 include_aerich_models=True 时注册（避免 import aerich 整包拖慢/卡死启动）
+_MODEL_MODULES: list[str] = ["app.models"]
+if settings.include_aerich_models:
+    _MODEL_MODULES.append("aerich.models")
+
 # TORTOISE_ORM 是 Tortoise-ORM 规定的配置字典变量名
 # 后面用 register_tortoise 或 Aerich 时都会引用这个字典
 TORTOISE_ORM = {
@@ -26,7 +31,9 @@ TORTOISE_ORM = {
                 "minsize": 1,  # 连接池最小连接数
                 "maxsize": 5,  # 连接池最大连接数
                 "charset": "utf8mb4",  # 字符集，支持 emoji
-                "echo": settings.db_echo  # 是否打印 SQL 语句（开发环境建议开启）
+                "echo": settings.db_echo,  # 是否打印 SQL 语句（开发环境建议开启）
+                # 避免 MySQL 未启动时 Tortoise.init 长时间阻塞（asyncmy 会传给连接层）
+                "connect_timeout": settings.db_connect_timeout,
             }
         }
     },
@@ -36,8 +43,8 @@ TORTOISE_ORM = {
         # "models" 是应用的名字，可以自定义，但 Aerich 需要使用这个名字
         "models": {
             # models 列表：指定包含 Tortoise 模型类的 Python 模块路径
-            # "aerich.models" 是 Aerich 的内置模型，用于记录迁移历史，必须包含
-            "models": ["app.models", "aerich.models"],
+            # aerich.models 见 settings.include_aerich_models（默认不加载，执行 aerich 命令时可打开）
+            "models": _MODEL_MODULES,
 
             # default_connection：指定这个应用使用哪个数据库连接
             "default_connection": "default",
